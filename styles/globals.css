@@ -1,10 +1,3 @@
-:root {
-  --hero-overlay-color: rgba(6, 10, 18, 0.55);
-  --hero-gradient-radius: 36%;
-  --hero-title-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
-  --hero-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
 html,
 body,
 #__next {
@@ -52,19 +45,4 @@ body::before {
 }
 ::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.03);
-}
-
-.shape-divider {
-  position: relative;
-}
-.shape-divider::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 100%;
-  height: 80px;
-  background: inherit;
-  transform-origin: top;
-  transform: skewY(-3deg);
 }

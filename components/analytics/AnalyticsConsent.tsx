@@ -197,8 +197,7 @@ export default function AnalyticsConsent() {
               This site can use privacy-friendly analytics and optional error
               reporting to measure anonymous visits, project engagement, site
               performance, and technical failures. These tools do not set
-              advertising cookies, and analytics events never include what you
-              type into Elly. They stay disabled unless you accept.
+              advertising cookies. They stay disabled unless you accept.
             </p>
             <p className={styles.necessary}>
               Your choice is remembered locally when your browser permits it.

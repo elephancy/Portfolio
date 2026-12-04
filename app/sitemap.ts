@@ -1,22 +1,19 @@
 import type { MetadataRoute } from "next";
 
-// Public routes hosted across the verified elfeel.me domain. Keep account,
-// admin, API, user profile, interactive study tools, enrollment, and archived
-// product hosts and their retired portfolio case studies out of this inventory.
+// Index public product pages across the elfeel.me domain.
 const publicRoutes: ReadonlyArray<readonly [host: string, paths: readonly string[]]> = [
   ["https://academy.elfeel.me", ["/"]],
   ["https://anubis.elfeel.me", ["/", "/hints", "/leaderboard"]],
-  ["https://bachelor.elfeel.me", ["/", "/demo"]],
+  ["https://manta.elfeel.me", ["/", "/demo"]],
   ["https://commit.elfeel.me", ["/"]],
   ["https://doompedia.elfeel.me", ["/"]],
-  ["https://ocpp.elfeel.me", ["/"]],
   ["https://planora.elfeel.me", ["/", "/faq", "/privacy"]],
   ["https://rps.elfeel.me", ["/", "/rules", "/privacy", "/cookies"]],
   [
     "https://scenechain.elfeel.me",
     ["/", "/how-it-works", "/privacy"],
   ],
-  ["https://systemforge.elfeel.me", ["/"]],
+  ["https://systems.elfeel.me", ["/"]],
   [
     "https://typeshift.elfeel.me",
     [

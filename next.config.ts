@@ -1,6 +1,11 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
+  experimental: {
+    // Keep the runtime cache in memory on a read-only filesystem.
+    isrFlushToDisk: false,
+  },
   images: {
     unoptimized: true,
   },

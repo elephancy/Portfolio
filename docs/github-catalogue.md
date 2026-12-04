@@ -1,9 +1,8 @@
 # Public GitHub catalogue
 
 The live catalogue uses one GitHub request. Rich details are loaded only when a
-repository is selected, using at most four upstream requests. The Worker has no
-GitHub credential requirement. GitHub's unauthenticated limit is shared by the
-originating IP, so a shared Worker egress address can be rate limited.
+repository is selected, using at most four upstream requests. The service works
+without credentials. Requests without a token share the originating IP's limit.
 
 When GitHub is unavailable, the API serves
 `data/github-repos.snapshot.json` with `source: github-public-snapshot`, its
@@ -15,8 +14,8 @@ It contains no copied README bodies, account profiles or credentials.
 Successful live data replaces snapshot data normally. A live 404 or private
 repository is not revived from the snapshot. Retired project exclusions are
 reapplied when the snapshot is served. A 403/429 defers further GitHub requests
-within that Worker isolate according to rate-limit reset or retry-after headers,
-with at least a one-minute pause. Other isolates may have separate state.
+in that server process according to rate-limit reset or retry-after headers,
+with at least a one-minute pause.
 
 Refresh the public snapshot manually with Node 24:
 

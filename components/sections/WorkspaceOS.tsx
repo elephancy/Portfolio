@@ -14,7 +14,6 @@ import {
   GitBranch,
   Github,
   GraduationCap,
-  Home,
   Layers,
   Mail,
   Maximize2,
@@ -44,7 +43,6 @@ import { previewArtifacts } from '../../data/projectPreviewArtifacts';
 import { trackEvent, trackProjectOpen } from '../../lib/analytics';
 import type { RepoView } from '../../lib/githubPortfolioData';
 import { useGithubRepoDetails } from '../../hooks/useGithubRepoDetails';
-import { PortfolioAssistant } from '../ui/PortfolioAssistant';
 import styles from './workspaceOS.module.css';
 
 const RepoNetwork = dynamic(
@@ -58,8 +56,7 @@ const RepoNetwork = dynamic(
 type Mode = 'All' | 'Full-stack' | 'Security' | 'Mobile';
 type RepoFilter = 'all' | 'active' | 'archived';
 type DeviceKind = 'desktop' | 'touch';
-type AppWindow = 'projects' | 'graph' | 'terminal' | 'resume' | 'contact' | 'assistant';
-type ActiveAppWindow = Exclude<AppWindow, null>;
+type ActiveAppWindow = 'projects' | 'graph' | 'terminal' | 'resume' | 'contact';
 type WindowLayout = 'normal' | 'maximized';
 type WindowState = {
   app: ActiveAppWindow;
@@ -114,7 +111,6 @@ const navItems = [
 ];
 
 const taskbarItems = [
-  { label: 'Ask Elly', icon: Sparkles, href: '#assistant', projectId: 'portfolio', app: 'assistant' as ActiveAppWindow },
   { label: 'Projects', icon: Folder, href: '#projects', projectId: 'portfolio', app: 'projects' as ActiveAppWindow },
   { label: 'Repo Network', icon: GitBranch, href: '#repo-network', projectId: 'portfolio', app: 'graph' as ActiveAppWindow },
   { label: 'Terminal', icon: Terminal, href: '#terminal', projectId: 'portfolio', app: 'terminal' as ActiveAppWindow },
@@ -437,7 +433,6 @@ function ProjectPreview({ project }: { project: PortfolioProject }) {
 }
 
 function getWindowMeta(openWindow: ActiveAppWindow) {
-  if (openWindow === 'assistant') return { title: 'Ask Elly', icon: Sparkles };
   if (openWindow === 'graph') return { title: 'Repo Network', icon: GitBranch };
   if (openWindow === 'terminal') return { title: 'Terminal', icon: Terminal };
   if (openWindow === 'resume') return { title: 'CV', icon: FileText };
@@ -568,8 +563,7 @@ export default function WorkspaceOS() {
 
     const url = new URL(window.location.href);
     const params = new URLSearchParams(url.search);
-    // Update only workspace-owned parameters; retain privacy fallbacks and
-    // campaign parameters, together with Next.js/browser history state.
+    // Preserve consent, campaign parameters, and browser history state.
     ['project', 'mode', 'status', 'q', 'view'].forEach((key) => params.delete(key));
 
     if (selectedId !== 'portfolio') params.set('project', selectedId);
@@ -1209,7 +1203,7 @@ export default function WorkspaceOS() {
             </span>
           </div>
           <div className={styles.languageBars}>
-            {stats.topLanguages.map((item, index) => (
+            {stats.topLanguages.map((item) => (
               <div key={item.language}>
                 <span>{item.language}</span>
                 <b>
@@ -1407,7 +1401,7 @@ export default function WorkspaceOS() {
           style={{ zIndex: activeWindow === openWindow ? 90 : 80 + index }}
         >
           <section
-            className={`${styles.osWindow} ${openWindow === 'assistant' ? styles.osWindowAssistant : ''} ${windowItem.layout === 'maximized' ? styles.osWindowMaximized : ''} ${activeWindow === openWindow ? styles.osWindowActive : ''}`}
+            className={`${styles.osWindow} ${windowItem.layout === 'maximized' ? styles.osWindowMaximized : ''} ${activeWindow === openWindow ? styles.osWindowActive : ''}`}
             style={windowItem.layout === 'normal' ? ({ '--window-x': `${windowItem.position.x}px`, '--window-y': `${windowItem.position.y}px` } as CSSProperties) : undefined}
           >
             <header
@@ -1463,7 +1457,7 @@ export default function WorkspaceOS() {
                 </button>
               </span>
             </header>
-              <div className={`${styles.appWindowBody} ${styles[`appWindow_${openWindow}`] ?? ''}`}>
+              <div className={styles.appWindowBody}>
                 {openWindow === 'terminal' && (
                   <div className={styles.terminalApp}>
                     <div className={styles.terminalOutput}>
@@ -1523,7 +1517,6 @@ export default function WorkspaceOS() {
                     <a href="https://www.linkedin.com/in/elephanto" target="_blank" rel="noreferrer"><Network size={17} /> LinkedIn</a>
                   </div>
                 )}
-                {openWindow === 'assistant' && <PortfolioAssistant />}
                 {openWindow === 'projects' && (
                   <>
                     <div className={styles.appHeader}>
