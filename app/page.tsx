@@ -1,6 +1,5 @@
 import WorkspaceOS from "../components/sections/WorkspaceOS";
 import { projects } from "../data/projects";
-import "../styles/globals.css";
 
 const siteUrl = "https://elfeel.me";
 

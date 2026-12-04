@@ -60,12 +60,3 @@ export function trackProjectOpen(projectId: string, source: string) {
   trackEvent("Project Opened", { project: projectId, source });
   trackConversion("project", { project: projectId, source });
 }
-
-export function trackAssistantQuestion(
-  category: string,
-  source: "suggestion" | "typed" | "command",
-  fallback: boolean,
-  outcome: "answered" | "failed" | "stopped" = "answered",
-) {
-  trackEvent("Elly Question", { category, source, fallback, outcome });
-}

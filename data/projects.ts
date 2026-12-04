@@ -102,9 +102,7 @@ export const projects: PortfolioProject[] = [
     language: 'Python',
     stack: ['Python', 'OCPP', 'WebSockets'],
     repoUrl: `${github}/OCPP-Demo`,
-    liveUrl: 'https://ocpp.elfeel.me',
     updatedAt: '2026-05-11',
-    domain: 'ocpp.elfeel.me',
     highlights: ['Protocol message flow', 'Demo charging sessions'],
     lessonsLearned: ['Protocol demos need readable event traces.'],
     featured: false,
@@ -153,9 +151,9 @@ export const projects: PortfolioProject[] = [
     language: 'Python',
     stack: ['Python', 'Android', 'Kotlin', 'Machine learning', 'Network telemetry'],
     repoUrl: 'https://github.com/elephancy/MANTA',
-    liveUrl: 'https://bachelor.elfeel.me',
+    liveUrl: 'https://manta.elfeel.me',
     updatedAt: '2026-07-03',
-    domain: 'bachelor.elfeel.me',
+    domain: 'manta.elfeel.me',
     course: 'Computer Science Bachelor Thesis',
     highlights: ['Payload-private flow analysis', 'On-device anomaly scoring', 'Interactive research demo'],
     lessonsLearned: ['Useful mobile threat signals can come from behavior metadata without inspecting payload contents.'],
@@ -332,8 +330,6 @@ export const projects: PortfolioProject[] = [
 ];
 
 export const featuredProject = projects.find((project) => project.featured) ?? projects[0];
-export const liveProjectIds = ['portfolio', 'scheduler', 'typeshift', 'doompedia', 'ocpp-demo', 'anubis', 'bachelor', 'commit'];
-export const liveProjects = liveProjectIds.map((id) => projects.find((project) => project.id === id)).filter(Boolean) as PortfolioProject[];
 export const universityProjects = projects.filter((project) => project.category === 'university');
 
 export function getProjectStats(projectList = projects) {

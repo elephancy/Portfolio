@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "Mahmoud Elfeel software engineering portfolio";
@@ -7,7 +9,9 @@ export const size = {
 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const logo = await readFile(join(process.cwd(), "public", "Logo-transparent.png"));
+
   return new ImageResponse(
     (
       <div
@@ -23,7 +27,7 @@ export default function OpenGraphImage() {
         }}
       >
         <img
-          src="https://elfeel.me/Logo-transparent.png"
+          src={`data:image/png;base64,${logo.toString("base64")}`}
           alt=""
           width={302}
           height={302}

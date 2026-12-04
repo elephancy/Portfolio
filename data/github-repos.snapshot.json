@@ -55,10 +55,10 @@
       ]
     },
     {
-      "name": "SystemForge",
-      "fullName": "elephancy/SystemForge",
-      "slug": "systemforge",
-      "url": "https://github.com/elephancy/SystemForge",
+      "name": "Systems",
+      "fullName": "elephancy/Systems",
+      "slug": "systems",
+      "url": "https://github.com/elephancy/Systems",
       "description": "A system design live advanced simulator with RNG elements",
       "language": "TypeScript",
       "createdAt": "2026-08-07T21:02:01Z",

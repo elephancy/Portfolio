@@ -18,7 +18,6 @@ jobs:
     timeout-minutes: 25
     env:
       NEXT_TELEMETRY_DISABLED: '1'
-      WRANGLER_SEND_METRICS: 'false'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,11 +28,6 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npm audit --audit-level=high
-      - name: Verify portfolio repository visibility
-        run: node --test scripts/github-portfolio.test.mjs
-      - name: Verify consent preference bootstrap
-        run: node --test scripts/consent-bootstrap.test.mjs scripts/analytics-consent.test.mjs
-      - name: Verify Open Graph image rendering
-        run: node --test scripts/opengraph-image.test.mjs
-      - name: Build and typecheck Cloudflare Worker
-        run: npm run build:cloudflare
+      - run: npm test
+      - name: Build and typecheck standalone application
+        run: npm run build

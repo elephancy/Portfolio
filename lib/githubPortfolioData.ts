@@ -2,7 +2,6 @@ import type { PortfolioProject } from '../data/projects';
 import githubSnapshot from '../data/github-repos.snapshot.json' with { type: 'json' };
 
 const OWNER = 'elephancy';
-// Retired projects are kept in source control, but no longer shown in the portfolio.
 const RETIRED_PROJECT_NAMES = new Set(['curate', 'foundroll', 'situationroom', 'tariffguard']);
 
 type GithubRepo = {
@@ -472,8 +471,6 @@ export function publicGithubRepoSummaries(primaryRepos: GithubRepo[]): RepoView[
     return true;
   });
 
-  // List all public repositories in one upstream request. Rich details are
-  // fetched only for the repository a visitor opens, within Workers limits.
   const mapped = filtered.map((repo) => repoView(repo));
   return mapped.sort((a, b) => +new Date(b.pushedAt) - +new Date(a.pushedAt));
 }
@@ -489,7 +486,7 @@ export async function fetchGithubRepoDetails(name: string): Promise<RepoView | n
     throw new Error('Failed to fetch repository from GitHub');
   }
   const repo = (await response.json()) as GithubRepo;
-  // A configured token must never expose private or redirected-owner data.
+  // Verify public visibility and ownership even when using a token.
   if (repo.private !== false || !visibleRepoName(repo.name) || repo.full_name?.toLowerCase() !== `${OWNER}/${name}`.toLowerCase()) return null;
   const repoRef = repoRefFromRepo(repo);
   const [readme, rootItems, languages] = await Promise.all([

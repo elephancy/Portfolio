@@ -1,7 +1,7 @@
 const sitemaps = [
   "https://elfeel.me/sitemap.xml",
   "https://academy.elfeel.me/sitemap.xml",
-  "https://systemforge.elfeel.me/sitemap.xml",
+  "https://systems.elfeel.me/sitemap.xml",
 ];
 
 export function GET(): Response {
