@@ -1,0 +1,26 @@
+node_modules
+/.next
+.env*.local
+
+# Generated compiler and browser test caches
+*.tsbuildinfo
+/test-results/
+/playwright-report/
+
+# Local dependencies, build output, and data
+.env
+.venv/
+build/
+dist/
+/datasets/
+/public/folding/audio/source/kenney-interface-sounds.zip
+/public/folding/textures/Paper001_1K-JPG.zip
+/.unity-staging/music_dark_ambient/Assets/Into\ Insanity\ Vol.\ 1/grimyth\ -\ Beyond\ Earth.wav
+/.unity-staging/music_dark_ambient/Assets/Into\ Insanity\ Vol.\ 1/grimyth\ -\ Quiet\ Life.wav
+/.unity-staging/yughues_grids/Assets/YughuesFreeGridNetMaterials/Textures/T_YFGNM_Grate02_s.tga
+
+# Local build and tooling artifacts
+/.unity-staging/
+.open-next/
+.wrangler/
+__pycache__/
