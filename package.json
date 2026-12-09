@@ -2,7 +2,7 @@
 	"name": "portfolio",
 	"private": true,
 	"dependencies": {
-		"lucide-react": "^0.511.0",
+		"lucide-react": "^1.88.0",
 		"next": "16.4.2",
 		"react": "19.3.1",
 		"react-dom": "19.3.1"
