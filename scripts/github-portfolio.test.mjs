@@ -116,12 +116,12 @@ test('an upstream list outage serves the dated public snapshot; unknown details 
   const payload = await response.json();
   assert.equal(response.status, 200);
   assert.equal(payload.source, 'github-public-snapshot');
-  assert.equal(payload.repos.length, 26);
+  assert.equal(payload.repos.length, 25);
   assert.ok(payload.repos.length > 0);
   assert.ok(Number.isFinite(Date.parse(payload.snapshotAt)));
   assert.equal(payload.snapshotSource, 'https://api.github.com/users/elephancy/repos?per_page=100&sort=updated');
   assert.ok(payload.repos.every((repo) => repo.snapshotAt === payload.snapshotAt));
-  assert.ok(payload.repos.every((repo) => !/^(?:Curate|Found-?Roll|Situation-?Room|TariffGuard)$/i.test(repo.name)));
+  assert.ok(payload.repos.every((repo) => !/^(?:Curate|Found-?Roll|OCPP-?Demo|Situation-?Room|TariffGuard)$/i.test(repo.name)));
   assert.ok(payload.repos.some((repo) => repo.name === 'Planora'));
   assert.ok(!JSON.stringify(payload).includes('sensitive upstream body'));
   const detailResponse = await githubRepositoryResponse('Unavailable', projects);
@@ -136,13 +136,13 @@ test('the versioned snapshot contains only public project fields, accurate langu
   assert.equal(snapshot.schemaVersion, 1);
   assert.equal(snapshot.owner, 'elephancy');
   assert.ok(Number.isFinite(Date.parse(snapshot.generatedAt)));
-  assert.equal(snapshot.repositories.length, 26);
+  assert.equal(snapshot.repositories.length, 25);
   assert.ok(!/[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/.test(text));
   assert.ok(!/\b(?:gh[pousr]_[a-zA-Z0-9]{20,}|github_pat_[a-zA-Z0-9_]+)\b/.test(text));
   for (const repo of snapshot.repositories) {
     assert.equal(repo.fullName, `elephancy/${repo.name}`);
     assert.equal(repo.url, `https://github.com/${repo.fullName}`);
-    assert.ok(!/^(?:Curate|Found-?Roll|Situation-?Room|TariffGuard)$/i.test(repo.name));
+    assert.ok(!/^(?:Curate|Found-?Roll|OCPP-?Demo|Situation-?Room|TariffGuard)$/i.test(repo.name));
     assert.ok(Number.isFinite(Date.parse(repo.createdAt)) && Number.isFinite(Date.parse(repo.pushedAt)));
     const total = repo.languages.reduce((sum, language) => sum + language.bytes, 0);
     for (const language of repo.languages) {

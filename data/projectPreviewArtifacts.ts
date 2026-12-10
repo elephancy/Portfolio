@@ -33,8 +33,8 @@ export const previewArtifacts: Record<string, PreviewArtifact> = {
       path: '/project-previews/Portfolio.png',
     },
   },
-  scheduler: {
-    projectId: 'scheduler',
+  planora: {
+    projectId: 'planora',
     source: 'screenshot',
     generatedAt: '2026-06-28',
     title: 'Planora schedule',
@@ -90,25 +90,6 @@ export const previewArtifacts: Record<string, PreviewArtifact> = {
       poster: '/project-previews/Doompedia.png',
     },
   },
-  'ocpp-demo': {
-    projectId: 'ocpp-demo',
-    source: 'screenshot',
-    generatedAt: '2026-06-28',
-    title: 'OCPP station operations',
-    summary: 'Charging-station status, protocol events, maintenance controls, and session activity.',
-    states: ['Station overview', 'Connector status', 'Protocol event stream'],
-    screenshot: {
-      kind: 'image',
-      alt: 'OCPP station dashboard showing connector state, recent protocol messages, and maintenance actions.',
-      path: '/project-previews/OCPP-Demo.png',
-    },
-    video: {
-      sources: [
-        { src: '/project-previews/videos/ocpp-demo.mp4', type: 'video/mp4' },
-      ],
-      poster: '/project-previews/OCPP-Demo.png',
-    },
-  },
   commit: {
     projectId: 'commit',
     source: 'overview',
@@ -145,23 +126,23 @@ export const previewArtifacts: Record<string, PreviewArtifact> = {
       poster: '/project-previews/Anubis.png',
     },
   },
-  bachelor: {
-    projectId: 'bachelor',
+  manta: {
+    projectId: 'manta',
     source: 'screenshot',
     generatedAt: '2026-07-04',
     title: 'MANTA research prototype',
-    summary: 'Bachelor thesis site with the working Android monitor, evidence, and metadata-only threat model.',
+    summary: 'Metadata-only mobile network threat detection site with the working Android monitor and interactive evidence.',
     states: ['Research question', 'Android prototype', 'Interactive evidence'],
     screenshot: {
       kind: 'image',
-      alt: 'MANTA bachelor thesis site showing the Android network threat detection prototype.',
-      path: '/project-previews/Bachelor.png',
+      alt: 'MANTA site showing the Android network threat detection prototype.',
+      path: '/project-previews/MANTA.png',
     },
     video: {
       sources: [
-        { src: '/project-previews/videos/bachelor.mp4', type: 'video/mp4' },
+        { src: '/project-previews/videos/manta.mp4', type: 'video/mp4' },
       ],
-      poster: '/project-previews/Bachelor.png',
+      poster: '/project-previews/MANTA.png',
     },
   },
   rps: {

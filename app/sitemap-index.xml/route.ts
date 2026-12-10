@@ -1,7 +1,15 @@
 const sitemaps = [
   "https://elfeel.me/sitemap.xml",
   "https://academy.elfeel.me/sitemap.xml",
+  "https://anubis.elfeel.me/sitemap.xml",
+  "https://commit.elfeel.me/sitemap.xml",
+  "https://doompedia.elfeel.me/sitemap.xml",
+  "https://manta.elfeel.me/sitemap.xml",
+  "https://planora.elfeel.me/sitemap.xml",
+  "https://rps.elfeel.me/sitemap.xml",
+  "https://scenechain.elfeel.me/sitemap.xml",
   "https://systems.elfeel.me/sitemap.xml",
+  "https://typeshift.elfeel.me/sitemap.xml",
 ];
 
 export function GET(): Response {
