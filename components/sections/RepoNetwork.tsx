@@ -17,7 +17,6 @@ import {
   Minimize2,
   Minus,
   Pill,
-  PlugZap,
   Plus,
   Puzzle,
   Radio,
@@ -74,15 +73,19 @@ const languageColors: Record<string, string> = {
 };
 
 const fallbackLanguages: Record<string, string[]> = {
+  academy: ["TypeScript", "CSS", "JavaScript"],
   portfolio: ["TypeScript", "CSS", "JavaScript"],
-  scheduler: ["Python", "TypeScript", "CSS"],
-  typeshift: ["TypeScript", "JavaScript", "CSS"],
-  doompedia: ["Kotlin", "Swift", "Python"],
-  "ocpp-demo": ["Python", "TypeScript", "CSS"],
-  anubis: ["TypeScript", "MDX", "CSS"],
-  bachelor: ["Python", "Kotlin", "TypeScript"],
-  commit: ["Python", "JavaScript", "CSS"],
   rps: ["JavaScript", "CSS", "HTML"],
+  sidewalks: ["Python", "Kotlin", "TypeScript"],
+  systems: ["TypeScript", "Python", "CSS"],
+  typeshift: ["TypeScript", "JavaScript", "CSS"],
+  planora: ["Python", "TypeScript", "CSS"],
+  doompedia: ["Kotlin", "Swift", "Python"],
+  anubis: ["TypeScript", "MDX", "CSS"],
+  manta: ["Python", "Kotlin", "TypeScript"],
+  commit: ["Python", "JavaScript", "CSS"],
+  scenechain: ["TypeScript", "CSS", "JavaScript"],
+  ballot: ["TypeScript", "CSS", "JavaScript"],
   pharmacy: ["Kotlin", "Java"],
   "processor-simulation": ["C", "C++"],
 };
@@ -110,16 +113,16 @@ function clampZoom(value: number) {
 }
 
 function groupFor(project: PortfolioProject): ProjectGroup {
-  if (["doompedia", "pharmacy", "bachelor"].includes(project.id))
+  if (["doompedia", "pharmacy", "manta", "sidewalks"].includes(project.id))
     return "mobile";
   if (
-    ["ocpp-demo", "aes", "chatting-application"].includes(
+    ["scenechain", "aes", "chatting-application"].includes(
       project.id,
     )
   )
     return "security";
   if (
-    ["portfolio", "scheduler", "typeshift", "anubis", "rps", "commit"].includes(
+    ["academy", "portfolio", "planora", "systems", "typeshift", "anubis", "rps", "commit", "ballot"].includes(
       project.id,
     )
   )
@@ -205,15 +208,19 @@ function findGithubRepo(project: PortfolioProject, githubRepos: RepoView[]) {
 }
 
 const projectIcons: Record<string, LucideIcon> = {
+  academy: BookOpen,
   portfolio: Layers,
-  scheduler: CalendarDays,
+  planora: CalendarDays,
+  systems: Cpu,
+  sidewalks: ShieldCheck,
   typeshift: Keyboard,
   doompedia: BookOpen,
-  "ocpp-demo": PlugZap,
   anubis: Puzzle,
-  bachelor: Smartphone,
+  manta: Smartphone,
   commit: GitCommitHorizontal,
   rps: Activity,
+  scenechain: ShieldCheck,
+  ballot: Activity,
   gems: Gem,
   "processor-simulation": Cpu,
   "chatting-application": MessageSquare,

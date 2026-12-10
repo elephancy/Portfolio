@@ -100,7 +100,7 @@ function clampWindowPosition(position: { x: number; y: number }) {
   };
 }
 
-const FEATURED_PROJECT_IDS = ['portfolio', 'scheduler', 'typeshift', 'doompedia', 'ocpp-demo', 'anubis', 'bachelor', 'commit'];
+const FEATURED_PROJECT_IDS = ['academy', 'portfolio', 'rps', 'sidewalks', 'systems', 'typeshift', 'planora', 'doompedia'];
 const MAX_WORKSPACES = 4;
 const modes: Mode[] = ['All', 'Full-stack', 'Security', 'Mobile'];
 const navItems = [
@@ -120,9 +120,9 @@ const taskbarItems = [
 
 const modeProjectIds: Record<Mode, string[]> = {
   All: FEATURED_PROJECT_IDS,
-  'Full-stack': ['portfolio', 'scheduler', 'typeshift', 'commit', 'anubis', 'ocpp-demo'],
-  Security: ['ocpp-demo', 'typeshift', 'bachelor'],
-  Mobile: ['doompedia', 'bachelor'],
+  'Full-stack': ['academy', 'portfolio', 'systems', 'typeshift', 'planora', 'rps'],
+  Security: ['sidewalks', 'systems', 'typeshift'],
+  Mobile: ['doompedia', 'sidewalks', 'rps'],
 };
 
 const modeDescriptions: Record<Mode, string> = {
@@ -133,15 +133,19 @@ const modeDescriptions: Record<Mode, string> = {
 };
 
 const fallbackProjectLanguages: Record<string, string[]> = {
+  academy: ['TypeScript', 'CSS', 'JavaScript'],
   portfolio: ['TypeScript', 'CSS', 'JavaScript'],
-  scheduler: ['Python', 'TypeScript', 'CSS'],
-  typeshift: ['TypeScript', 'JavaScript', 'CSS'],
-  doompedia: ['Kotlin', 'Swift', 'Python'],
-  'ocpp-demo': ['Python', 'TypeScript', 'CSS'],
-  anubis: ['TypeScript', 'MDX', 'CSS'],
-  bachelor: ['Python', 'Kotlin', 'TypeScript'],
-  commit: ['Python', 'JavaScript', 'CSS'],
   rps: ['JavaScript', 'CSS', 'HTML'],
+  sidewalks: ['Python', 'Kotlin', 'TypeScript'],
+  systems: ['TypeScript', 'Python', 'CSS'],
+  typeshift: ['TypeScript', 'JavaScript', 'CSS'],
+  planora: ['Python', 'TypeScript', 'CSS'],
+  doompedia: ['Kotlin', 'Swift', 'Python'],
+  anubis: ['TypeScript', 'MDX', 'CSS'],
+  manta: ['Python', 'Kotlin', 'TypeScript'],
+  commit: ['Python', 'JavaScript', 'CSS'],
+  scenechain: ['TypeScript', 'CSS', 'JavaScript'],
+  ballot: ['TypeScript', 'CSS', 'JavaScript'],
   pharmacy: ['Kotlin', 'Java'],
 };
 
@@ -443,7 +447,7 @@ function getWindowMeta(openWindow: ActiveAppWindow) {
 
 function ProjectGlyph({ project }: { project: PortfolioProject }) {
   const Icon =
-    project.id === 'scheduler'
+    project.id === 'planora'
       ? CalendarDays
       : project.id === 'portfolio'
         ? Layers
@@ -1121,7 +1125,7 @@ export default function WorkspaceOS() {
         <section className={styles.featured} id="featured" aria-labelledby="featured-title">
           <div className={styles.featuredCopy}>
             <span className={styles.featuredMeta}>{projectUpdateLabel(selectedProject, githubRepos)}</span>
-            <h2 id="featured-title">{selectedProject.id === 'scheduler' ? 'Planora' : selectedProject.title}</h2>
+            <h2 id="featured-title">{selectedProject.title}</h2>
             <a href={selectedProject.liveUrl ?? selectedProject.repoUrl} target="_blank" rel="noreferrer" data-analytics-project={selectedProject.id} data-analytics-source="featured-title">
               {selectedProject.domain ?? selectedProject.repoName}
             </a>

@@ -2,7 +2,7 @@ import type { PortfolioProject } from '../data/projects';
 import githubSnapshot from '../data/github-repos.snapshot.json' with { type: 'json' };
 
 const OWNER = 'elephancy';
-const RETIRED_PROJECT_NAMES = new Set(['curate', 'foundroll', 'situationroom', 'tariffguard']);
+const RETIRED_PROJECT_NAMES = new Set(['curate', 'foundroll', 'ocpp-demo', 'ocppdemo', 'situationroom', 'tariffguard']);
 
 type GithubRepo = {
   name: string;
