@@ -12,6 +12,7 @@ export type PortfolioProject = {
   stack: string[];
   repoUrl: string;
   liveUrl?: string;
+  projectPage?: boolean;
   domain?: string;
   updatedAt: string;
   semester?: string;
@@ -79,14 +80,15 @@ export const projects: PortfolioProject[] = [
     id: 'sidewalks',
     title: 'Sidewalks',
     repoName: 'Sidewalks',
-    description: 'Privacy-first sidewalk hazard detection and mapping pipeline combining on-device CV, FastAPI inference, and mobile capture.',
+    description: 'Privacy-first sidewalk hazard detection and mapping pipeline combining accessible Android capture, FastAPI inference, and image redaction.',
     category: 'live',
     status: 'featured',
     language: 'Python',
     stack: ['Python', 'FastAPI', 'PyTorch', 'Kotlin', 'Android'],
     repoUrl: `${github}/Sidewalks`,
-    liveUrl: 'https://sidewalks.elfeel.me',
-    domain: 'sidewalks.elfeel.me',
+    liveUrl: 'https://elfeel.me/projects/sidewalks',
+    domain: 'elfeel.me/projects/sidewalks',
+    projectPage: true,
     updatedAt: '2026-12-06',
     highlights: ['Privacy-preserving face and plate redaction', 'Inference API and retention worker', 'Android field capture workflow'],
     lessonsLearned: ['Privacy redaction belongs inside the ingestion pipeline, not as an afterthought.', 'Model benchmarks must match deployment hardware.'],
@@ -239,8 +241,9 @@ export const projects: PortfolioProject[] = [
     language: 'TypeScript',
     stack: ['TypeScript', 'Next.js', 'SQLite', 'OAuth'],
     repoUrl: `${github}/Ballot`,
-    liveUrl: 'https://ballot.elfeel.me',
-    domain: 'ballot.elfeel.me',
+    liveUrl: 'https://elfeel.me/projects/ballot',
+    domain: 'elfeel.me/projects/ballot',
+    projectPage: true,
     updatedAt: '2026-12-06',
     highlights: ['Twitch OAuth sign-in', 'Structured ballot rounds', 'Lightweight self-hosted SQLite storage'],
     lessonsLearned: ['Single-node SQLite architectures stay simple and fast when scoped cleanly.'],
