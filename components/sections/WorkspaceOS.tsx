@@ -1134,12 +1134,12 @@ export default function WorkspaceOS() {
             <div className={styles.featuredActions}>
               {selectedProject.liveUrl && (
                 <a href={selectedProject.liveUrl} target="_blank" rel="noreferrer" data-analytics-project={selectedProject.id} data-analytics-source="featured">
-                  Open Live App <ExternalLink size={15} />
+                  {selectedProject.projectPage ? 'Read project notes' : 'Open Live App'} <ExternalLink size={15} />
                 </a>
               )}
-              <a href={selectedProject.repoUrl} target="_blank" rel="noreferrer" data-analytics-project={selectedProject.id} data-analytics-source="featured">
+              {!selectedProject.projectPage && (<a href={selectedProject.repoUrl} target="_blank" rel="noreferrer" data-analytics-project={selectedProject.id} data-analytics-source="featured">
                 View on GitHub <Github size={15} />
-              </a>
+              </a>)}
             </div>
           </div>
           <ProjectPreview project={selectedProject} />
@@ -1286,12 +1286,12 @@ export default function WorkspaceOS() {
           <div className={styles.featuredActions}>
             {selectedProject.liveUrl && (
               <a href={selectedProject.liveUrl} target="_blank" rel="noreferrer" data-analytics-project={selectedProject.id} data-analytics-source="detail-panel">
-                Open Live App <ExternalLink size={15} />
+                {selectedProject.projectPage ? 'Read project notes' : 'Open Live App'} <ExternalLink size={15} />
               </a>
             )}
-            <a href={selectedProject.repoUrl} target="_blank" rel="noreferrer" data-analytics-project={selectedProject.id} data-analytics-source="detail-panel">
+            {!selectedProject.projectPage && (<a href={selectedProject.repoUrl} target="_blank" rel="noreferrer" data-analytics-project={selectedProject.id} data-analytics-source="detail-panel">
               View on GitHub <Github size={15} />
-            </a>
+            </a>)}
           </div>
         </section>
       </aside>

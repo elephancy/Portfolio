@@ -73,7 +73,7 @@ const profileStructuredData = {
           "@type": "SoftwareSourceCode",
           name: project.title,
           description: project.description,
-          codeRepository: project.repoUrl,
+          codeRepository: project.projectPage ? undefined : project.repoUrl,
           url: project.liveUrl ?? project.repoUrl,
           programmingLanguage: project.language,
           author: { "@id": `${siteUrl}/#mahmoud-elfeel` },
